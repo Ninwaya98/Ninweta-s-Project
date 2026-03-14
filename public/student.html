@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — University Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <i class="fas fa-university"></i>
+    <div>
+      <div>UniAttend</div>
+      <div style="font-size:.7rem;font-weight:400;opacity:.6;">Student Portal</div>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">Menu</div>
+    <a href="#" class="sidebar-link active" data-section="overview">
+      <i class="fas fa-home"></i> Overview
+    </a>
+    <a href="#" class="sidebar-link" data-section="courses">
+      <i class="fas fa-book"></i> My Courses
+    </a>
+  </div>
+  <div class="sidebar-footer">
+    <div style="font-size:.8rem;color:rgba(255,255,255,.5);" id="sidebar-user"></div>
+    <button class="btn btn-sm btn-outline-light mt-2 w-100" onclick="logout()">
+      <i class="fas fa-sign-out-alt me-1"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<div class="main-content">
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Overview</div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-info">Student</span>
+      <small class="text-muted" id="topbar-user"></small>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="section-overview">
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card" style="border-color:#4e73df">
+          <div class="stat-value text-primary" id="stat-courses">—</div>
+          <div class="stat-label">Enrolled Courses</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card" style="border-color:#858796">
+          <div class="stat-value" id="stat-sessions">—</div>
+          <div class="stat-label">Total Sessions</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card" style="border-color:#1cc88a">
+          <div class="stat-value text-success" id="stat-present">—</div>
+          <div class="stat-label">Classes Attended</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card" style="border-color:#e74a3b">
+          <div class="stat-value text-danger" id="stat-absent">—</div>
+          <div class="stat-label">Classes Missed</div>
+        </div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="card-header"><span><i class="fas fa-list me-2"></i>Course Attendance Summary</span></div>
+      <div id="overview-courses" class="p-3"></div>
+    </div>
+  </div>
+
+  <!-- MY COURSES -->
+  <div class="section" id="section-courses">
+    <div class="row" id="course-detail-view">
+      <div class="col-md-4 mb-3">
+        <div class="content-card">
+          <div class="card-header"><span><i class="fas fa-book me-2"></i>Courses</span></div>
+          <div id="course-list" class="p-2"></div>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="content-card" id="session-detail-card">
+          <div class="card-header"><span><i class="fas fa-calendar me-2"></i>Session Attendance</span></div>
+          <div id="session-detail-body" class="p-4 text-center text-muted">
+            <i class="fas fa-arrow-left fa-2x mb-3 opacity-25"></i>
+            <div>Select a course to view your attendance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/student.js"></script>
+</body>
+</html>

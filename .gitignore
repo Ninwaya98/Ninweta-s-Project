@@ -1,0 +1,4 @@
+node_modules/
+db/attendance.db
+db/attendance.db-shm
+db/attendance.db-wal
